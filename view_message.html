@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% block title %}{{ msg.subject }}{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-lg-9">
+            <div class="card mb-4">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <span>
+                        {% if msg.is_emergency %}<span class="badge bg-danger me-2">اضطراری</span>{% endif %}
+                        {{ msg.subject }}
+                    </span>
+                    <small>{{ msg.created_at.strftime('%Y/%m/%d %H:%M') }}</small>
+                </div>
+                <div class="card-body">
+                    <div class="mb-3">
+                        <strong>فرستنده:</strong>
+                        {{ msg.sender.full_name }}
+                        <span class="badge badge-rank">{{ msg.sender.rank or msg.sender.role }}</span>
+                        {% if msg.sender.responsibility %}— {{ msg.sender.responsibility }}{% endif %}
+                    </div>
+
+                    <div class="mb-3 p-3 rounded" style="background: rgba(0,0,0,0.25); white-space: pre-wrap;">{{ msg.body }}</div>
+
+                    {% if msg.attachment %}
+                    <div class="attachment-preview mb-3">
+                        {% if msg.attachment_type == 'image' %}
+                        <img src="{{ url_for('uploaded_file', filename=msg.attachment) }}" alt="پیوست تصویری" class="img-fluid">
+                        {% else %}
+                        <audio controls class="w-100">
+                            <source src="{{ url_for('uploaded_file', filename=msg.attachment) }}">
+                            مرورگر شما از پخش صدا پشتیبانی نمی‌کند.
+                        </audio>
+                        {% endif %}
+                    </div>
+                    {% endif %}
+
+                    <div class="d-flex gap-2">
+                        <a href="{{ url_for('compose_message', reply_to=msg.id) }}" class="btn btn-military btn-sm">
+                            <i class="bi bi-reply-fill"></i> پاسخ
+                        </a>
+                        <a href="{{ url_for('messages') }}" class="btn btn-outline-secondary btn-sm">بازگشت</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- پاسخ‌ها -->
+            {% if replies %}
+            <h5 class="mb-3"><i class="bi bi-chat-left-text"></i> پاسخ‌ها ({{ replies|length }})</h5>
+            {% for reply in replies %}
+            <div class="card mb-3">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between mb-2">
+                        <div>
+                            <strong>{{ reply.sender.full_name }}</strong>
+                            <span class="badge badge-rank">{{ reply.sender.rank or reply.sender.role }}</span>
+                        </div>
+                        <small class="text-muted">{{ reply.created_at.strftime('%Y/%m/%d %H:%M') }}</small>
+                    </div>
+                    <div style="white-space: pre-wrap;">{{ reply.body }}</div>
+                </div>
+            </div>
+            {% endfor %}
+            {% endif %}
+
+            <!-- فرم پاسخ سریع -->
+            <div class="card">
+                <div class="card-header">پاسخ سریع</div>
+                <div class="card-body">
+                    <form method="POST" action="{{ url_for('reply_message', msg_id=msg.id) }}">
+                        <textarea name="body" class="form-control mb-3" rows="3" required placeholder="پاسخ خود را بنویسید..."></textarea>
+                        <button type="submit" class="btn btn-military btn-sm"><i class="bi bi-send"></i> ارسال پاسخ</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

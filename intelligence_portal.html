@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% block title %}پرتال سامانه‌های اطلاعاتی{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="text-center mb-5">
+        <h2 style="color: var(--military-accent);"><i class="bi bi-eye-fill"></i> پرتال سامانه‌های اطلاعاتی</h2>
+        <p class="text-muted">دسترسی به سامانه‌های تخصصی شناسایی و استعلام</p>
+    </div>
+
+    <div class="row g-4 justify-content-center">
+        <div class="col-md-6 col-lg-3">
+            <a href="{{ url_for('intelligence_system', system_name='kateb') }}" class="card portal-card h-100 text-decoration-none">
+                <div class="card-body text-center py-5">
+                    <i class="bi bi-journal-text display-4 mb-3" style="color: var(--military-accent);"></i>
+                    <h5>سامانه کاتب</h5>
+                    <p class="text-muted small mb-0">ثبت و مدیریت اسناد و گزارش‌ها</p>
+                </div>
+            </a>
+        </div>
+        <div class="col-md-6 col-lg-3">
+            <a href="{{ url_for('intelligence_system', system_name='ashura') }}" class="card portal-card h-100 text-decoration-none">
+                <div class="card-body text-center py-5">
+                    <i class="bi bi-search display-4 mb-3" style="color: #4fc3f7;"></i>
+                    <h5>سامانه عاشورا</h5>
+                    <p class="text-muted small mb-0">استعلام افراد و خودروها</p>
+                </div>
+            </a>
+        </div>
+        <div class="col-md-6 col-lg-3">
+            <a href="{{ url_for('intelligence_system', system_name='imamreza') }}" class="card portal-card h-100 text-decoration-none">
+                <div class="card-body text-center py-5">
+                    <i class="bi bi-person-badge display-4 mb-3" style="color: #81c784;"></i>
+                    <h5>سامانه امام رضا</h5>
+                    <p class="text-muted small mb-0">ثبت نیروهای اطلاعاتی</p>
+                </div>
+            </a>
+        </div>
+        <div class="col-md-6 col-lg-3">
+            <a href="{{ url_for('intelligence_system', system_name='meghdad') }}" class="card portal-card h-100 text-decoration-none">
+                <div class="card-body text-center py-5">
+                    <i class="bi bi-person-bounding-box display-4 mb-3" style="color: #ffb74d;"></i>
+                    <h5>سامانه مقداد</h5>
+                    <p class="text-muted small mb-0">شناسایی از روی چهره</p>
+                </div>
+            </a>
+        </div>
+    </div>
+
+    {% if recent_logs %}
+    <div class="card mt-5">
+        <div class="card-header">آخرین فعالیت‌های شما</div>
+        <div class="card-body p-0">
+            <table class="table table-hover mb-0">
+                <thead>
+                    <tr>
+                        <th>سامانه</th>
+                        <th>استعلام / ثبت</th>
+                        <th>نتیجه</th>
+                        <th>زمان</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for log in recent_logs %}
+                    <tr>
+                        <td><span class="badge bg-info">{{ log.system_name }}</span></td>
+                        <td>{{ log.query_text }}</td>
+                        <td>{{ log.result_summary[:50] }}...</td>
+                        <td><small>{{ log.created_at.strftime('%Y/%m/%d %H:%M') }}</small></td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

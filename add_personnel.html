@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% block title %}افزودن نیرو{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card">
+                <div class="card-header">
+                    <i class="bi bi-person-plus-fill"></i> ثبت نیروی جدید
+                </div>
+                <div class="card-body">
+                    <form method="POST">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label">نام <span class="text-danger">*</span></label>
+                                <input type="text" name="first_name" class="form-control" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">نام خانوادگی <span class="text-danger">*</span></label>
+                                <input type="text" name="last_name" class="form-control" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">نام پدر</label>
+                                <input type="text" name="father_name" class="form-control">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">سن</label>
+                                <input type="number" name="age" class="form-control" min="18" max="70">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">درجه</label>
+                                <select name="rank" class="form-select">
+                                    <option value="">انتخاب درجه</option>
+                                    <option>سرباز</option>
+                                    <option>سرباز دوم</option>
+                                    <option>سرباز یکم</option>
+                                    <option>سرجوخه</option>
+                                    <option>گروهبان سوم</option>
+                                    <option>گروهبان دوم</option>
+                                    <option>گروهبان یکم</option>
+                                    <option>استوار دوم</option>
+                                    <option>استوار یکم</option>
+                                    <option>ستوان سوم</option>
+                                    <option>ستوان دوم</option>
+                                    <option>ستوان یکم</option>
+                                    <option>سروان</option>
+                                    <option>سرگرد</option>
+                                    <option>سرهنگ دوم</option>
+                                    <option>سرهنگ</option>
+                                    <option>سرتیپ دوم</option>
+                                    <option>سرتیپ</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">مسئولیت</label>
+                                <input type="text" name="responsibility" class="form-control" placeholder="مثال: آماد ناحیه، نگهبان، راننده...">
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label">سابقه</label>
+                                <textarea name="experience" class="form-control" rows="2" placeholder="سوابق خدمتی..."></textarea>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">واریز حقوق / شماره حساب</label>
+                                <input type="text" name="salary" class="form-control">
+                            </div>
+                            <div class="col-12"><hr class="border-secondary"></div>
+                            <div class="col-md-6">
+                                <label class="form-label">نام کاربری <span class="text-danger">*</span></label>
+                                <input type="text" name="username" class="form-control" required placeholder="برای ورود نیرو">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">رمز عبور <span class="text-danger">*</span></label>
+                                <input type="text" name="password" class="form-control" required placeholder="رمز عبور اولیه">
+                            </div>
+                        </div>
+                        <div class="mt-4 d-flex gap-2">
+                            <button type="submit" class="btn btn-military"><i class="bi bi-check-lg"></i> ثبت نیرو</button>
+                            <a href="{{ url_for('manage_personnel') }}" class="btn btn-outline-secondary">انصراف</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+{% block title %}داشبورد نیرو{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h3>سلام {{ current_user.first_name or current_user.full_name }}</h3>
+            <p class="text-muted mb-0">
+                <span class="badge badge-rank">{{ current_user.rank }}</span>
+                {{ current_user.responsibility }}
+            </p>
+        </div>
+    </div>
+
+    {% if active_emergency %}
+    <div class="alert alert-danger d-flex align-items-center mb-4">
+        <i class="bi bi-exclamation-octagon-fill fs-3 me-3"></i>
+        <div>
+            <strong>وضعیت اضطراری!</strong><br>
+            {{ active_emergency.message }}
+            <br><a href="{{ url_for('messages') }}" class="btn btn-sm btn-light mt-2">مشاهده پیام‌ها</a>
+        </div>
+    </div>
+    {% endif %}
+
+    <div class="row g-4 mb-4">
+        <div class="col-md-4">
+            <div class="stat-card">
+                <div class="number">{{ unread }}</div>
+                <div>پیام خوانده‌نشده</div>
+                <a href="{{ url_for('messages') }}" class="btn btn-sm btn-military mt-2">مشاهده</a>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="stat-card">
+                <div class="number">{{ my_ops|length }}</div>
+                <div>گشت/عملیات اخیر</div>
+                <a href="{{ url_for('my_operations') }}" class="btn btn-sm btn-military mt-2">مدیریت</a>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="stat-card">
+                <div class="number">{{ notifications|length }}</div>
+                <div>اعلان جدید</div>
+                <a href="{{ url_for('notifications') }}" class="btn btn-sm btn-military mt-2">مشاهده</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-lg-6">
+            <div class="card">
+                <div class="card-header">آخرین گشت و عملیات من</div>
+                <div class="card-body p-0">
+                    <ul class="list-group list-group-flush">
+                        {% for op in my_ops %}
+                        <li class="list-group-item" style="background: transparent; border-color: var(--military-olive); color: inherit;">
+                            <span class="badge bg-secondary me-2">{{ op.op_type }}</span>
+                            <strong>{{ op.title }}</strong>
+                            <br><small class="text-muted">{{ op.created_at.strftime('%Y/%m/%d %H:%M') }}</small>
+                        </li>
+                        {% else %}
+                        <li class="list-group-item text-center text-muted" style="background: transparent;">هنوز ثبتی ندارید</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-6">
+            <div class="card">
+                <div class="card-header">اعلان‌های اخیر</div>
+                <div class="card-body p-0">
+                    <ul class="list-group list-group-flush">
+                        {% for n in notifications %}
+                        <li class="list-group-item" style="background: transparent; border-color: var(--military-olive); color: inherit;">
+                            <strong>{{ n.title }}</strong>
+                            <br><small>{{ n.body }}</small>
+                            <br><small class="text-muted">{{ n.created_at.strftime('%Y/%m/%d %H:%M') }}</small>
+                        </li>
+                        {% else %}
+                        <li class="list-group-item text-center text-muted" style="background: transparent;">اعلانی نیست</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

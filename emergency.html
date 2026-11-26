@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}اعلان وضعیت اضطراری{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card border-danger mb-4">
+                <div class="card-header bg-danger text-white">
+                    <i class="bi bi-broadcast"></i> ارسال اعلان وضعیت اضطراری
+                </div>
+                <div class="card-body">
+                    <p class="text-warning">
+                        <i class="bi bi-exclamation-triangle-fill"></i>
+                        این اعلان به <strong>همه نیروهای فعال</strong> ارسال می‌شود و در بالای صفحه آن‌ها نمایش داده خواهد شد.
+                    </p>
+                    <form method="POST">
+                        <div class="mb-3">
+                            <label class="form-label">متن اعلان اضطراری</label>
+                            <textarea name="message" class="form-control form-control-lg" rows="4" required
+                                      placeholder="مثال: وضعیت اضطراری اعلام شد. فوراً سامانه خود را چک کنید و در محل حاضر شوید."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-danger-military btn-lg w-100"
+                                onclick="return confirm('آیا از ارسال اعلان اضطراری به همه نیروها مطمئن هستید؟')">
+                            <i class="bi bi-send-fill"></i> ارسال اعلان به همه
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">سابقه اعلان‌های اضطراری</div>
+                <div class="card-body p-0">
+                    <ul class="list-group list-group-flush">
+                        {% for h in history %}
+                        <li class="list-group-item d-flex justify-content-between align-items-start"
+                            style="background: transparent; border-color: var(--military-olive); color: inherit;">
+                            <div>
+                                {% if h.is_active %}<span class="badge bg-danger me-2">فعال</span>{% endif %}
+                                {{ h.message }}
+                            </div>
+                            <small class="text-muted">{{ h.created_at.strftime('%Y/%m/%d %H:%M') }}</small>
+                        </li>
+                        {% else %}
+                        <li class="list-group-item text-center text-muted" style="background: transparent;">سابقه‌ای وجود ندارد</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

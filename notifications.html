@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}اعلان‌ها{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h3 class="mb-4"><i class="bi bi-bell-fill"></i> اعلان‌ها</h3>
+
+    <div class="card">
+        <div class="list-group list-group-flush">
+            {% for n in notifs %}
+            <div class="list-group-item {% if not n.is_read %}msg-unread{% endif %}"
+                 style="background: transparent; border-color: var(--military-olive); color: inherit;">
+                <div class="d-flex w-100 justify-content-between">
+                    <h6 class="mb-1">{{ n.title }}</h6>
+                    <small>{{ n.created_at.strftime('%Y/%m/%d %H:%M') }}</small>
+                </div>
+                <p class="mb-1">{{ n.body }}</p>
+                {% if n.link %}
+                <a href="{{ n.link }}" class="btn btn-sm btn-military mt-1">مشاهده</a>
+                {% endif %}
+            </div>
+            {% else %}
+            <div class="text-center text-muted py-5">
+                <i class="bi bi-bell-slash fs-1 d-block mb-2"></i>
+                اعلانی وجود ندارد.
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}

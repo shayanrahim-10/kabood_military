@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+{% block title %}گشت و عملیات من{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h3><i class="bi bi-geo-alt-fill"></i> ثبت گشت و عملیات</h3>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-lg-5">
+            <div class="card">
+                <div class="card-header">ثبت جدید</div>
+                <div class="card-body">
+                    <form method="POST">
+                        <div class="mb-3">
+                            <label class="form-label">نوع</label>
+                            <select name="op_type" class="form-select" required>
+                                <option value="گشت">گشت</option>
+                                <option value="عملیات">عملیات</option>
+                                <option value="کشف">کشف / شناسایی</option>
+                                <option value="نگهبانی">نگهبانی</option>
+                                <option value="سایر">سایر</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">عنوان <span class="text-danger">*</span></label>
+                            <input type="text" name="title" class="form-control" required placeholder="مثال: گشت شبانه محور شرق">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">توضیحات</label>
+                            <textarea name="description" class="form-control" rows="3"></textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">کشفیات</label>
+                            <textarea name="discoveries" class="form-control" rows="2" placeholder="در صورت وجود کشفیات..."></textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">مکان</label>
+                            <input type="text" name="location" class="form-control">
+                        </div>
+                        <div class="row g-2 mb-3">
+                            <div class="col">
+                                <label class="form-label">شروع</label>
+                                <input type="datetime-local" name="start_time" class="form-control">
+                            </div>
+                            <div class="col">
+                                <label class="form-label">پایان</label>
+                                <input type="datetime-local" name="end_time" class="form-control">
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-military w-100"><i class="bi bi-check-lg"></i> ثبت</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-7">
+            <div class="card">
+                <div class="card-header">سابقه من</div>
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table table-hover mb-0">
+                            <thead>
+                                <tr>
+                                    <th>نوع</th>
+                                    <th>عنوان</th>
+                                    <th>مکان</th>
+                                    <th>کشفیات</th>
+                                    <th>زمان ثبت</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for op in ops %}
+                                <tr>
+                                    <td><span class="badge bg-secondary">{{ op.op_type }}</span></td>
+                                    <td>
+                                        <strong>{{ op.title }}</strong>
+                                        {% if op.description %}<br><small class="text-muted">{{ op.description[:60] }}...</small>{% endif %}
+                                    </td>
+                                    <td>{{ op.location or '—' }}</td>
+                                    <td>{{ op.discoveries or '—' }}</td>
+                                    <td><small>{{ op.created_at.strftime('%Y/%m/%d %H:%M') }}</small></td>
+                                </tr>
+                                {% else %}
+                                <tr><td colspan="5" class="text-center text-muted py-4">هنوز ثبتی ندارید</td></tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

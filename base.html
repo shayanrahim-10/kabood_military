@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="theme-color" content="#1a3a1a">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="سامانه کبود">
+    <meta name="mobile-web-app-capable" content="yes">
+    <link rel="manifest" href="/static/manifest.json">
+    <link rel="apple-touch-icon" href="/static/icons/icon-192.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="/static/icons/icon-192.png">
+    <title>{% block title %}سامانه اتوماسیون نظامی کبود{% endblock %}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --military-dark: #0d1b0d;
+            --military-green: #1a3a1a;
+            --military-olive: #3d5c3d;
+            --military-accent: #c9a227;
+            --military-red: #8b0000;
+            --military-text: #e8f0e8;
+            --card-bg: rgba(26, 58, 26, 0.85);
+        }
+        * { font-family: 'Vazirmatn', sans-serif; }
+        body {
+            background: linear-gradient(135deg, #0a150a 0%, #1a2f1a 50%, #0d1b0d 100%);
+            min-height: 100vh;
+            color: var(--military-text);
+            background-attachment: fixed;
+        }
+        .navbar {
+            background: linear-gradient(90deg, #0d1b0d, #1a3a1a) !important;
+            border-bottom: 2px solid var(--military-accent);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+        }
+        .navbar-brand {
+            font-weight: 700;
+            color: var(--military-accent) !important;
+            letter-spacing: 1px;
+        }
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--military-olive);
+            border-radius: 12px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+            backdrop-filter: blur(10px);
+        }
+        .card-header {
+            background: linear-gradient(90deg, #1a3a1a, #2a4a2a);
+            border-bottom: 1px solid var(--military-accent);
+            font-weight: 600;
+            color: var(--military-accent);
+        }
+        .btn-military {
+            background: linear-gradient(135deg, #2a5a2a, #1a3a1a);
+            border: 1px solid var(--military-accent);
+            color: #fff;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+        .btn-military:hover {
+            background: linear-gradient(135deg, #3a6a3a, #2a4a2a);
+            color: var(--military-accent);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(201, 162, 39, 0.3);
+        }
+        .btn-danger-military {
+            background: linear-gradient(135deg, #8b0000, #5a0000);
+            border: 1px solid #ff4444;
+            color: #fff;
+        }
+        .btn-danger-military:hover {
+            background: linear-gradient(135deg, #a00000, #700000);
+            color: #fff;
+        }
+        .form-control, .form-select {
+            background: rgba(13, 27, 13, 0.8);
+            border: 1px solid var(--military-olive);
+            color: #fff;
+        }
+        .form-control:focus, .form-select:focus {
+            background: rgba(13, 27, 13, 0.95);
+            border-color: var(--military-accent);
+            color: #fff;
+            box-shadow: 0 0 0 0.2rem rgba(201, 162, 39, 0.25);
+        }
+        .form-control::placeholder { color: #889988; }
+        .table {
+            color: var(--military-text);
+            --bs-table-bg: transparent;
+        }
+        .table thead th {
+            background: rgba(26, 58, 26, 0.9);
+            color: var(--military-accent);
+            border-color: var(--military-olive);
+        }
+        .table td, .table th { border-color: var(--military-olive); }
+        .badge-rank {
+            background: linear-gradient(135deg, #c9a227, #a08020);
+            color: #0d1b0d;
+            font-weight: 600;
+        }
+        .badge-unread {
+            background: #dc3545;
+            animation: pulse 1.5s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.6; }
+        }
+        .sidebar {
+            background: linear-gradient(180deg, #0d1b0d, #1a3a1a);
+            min-height: calc(100vh - 56px);
+            border-left: 2px solid var(--military-accent);
+        }
+        .sidebar .nav-link {
+            color: #b0c0b0;
+            border-radius: 8px;
+            margin: 4px 8px;
+            transition: all 0.2s;
+        }
+        .sidebar .nav-link:hover, .sidebar .nav-link.active {
+            background: rgba(201, 162, 39, 0.2);
+            color: var(--military-accent);
+        }
+        .stat-card {
+            background: linear-gradient(135deg, rgba(26,58,26,0.9), rgba(13,27,13,0.9));
+            border: 1px solid var(--military-olive);
+            border-radius: 12px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+        .stat-card:hover { transform: translateY(-5px); }
+        .stat-card .number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--military-accent);
+        }
+        .emergency-banner {
+            background: linear-gradient(90deg, #8b0000, #cc0000, #8b0000);
+            color: #fff;
+            padding: 12px;
+            text-align: center;
+            font-weight: 600;
+            animation: emergency-flash 1s infinite;
+            border-bottom: 3px solid #ff0;
+        }
+        @keyframes emergency-flash {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.85; }
+        }
+        .login-box {
+            max-width: 420px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            border: 2px solid var(--military-accent);
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+        }
+        .login-logo {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #c9a227, #8b7000);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 2rem;
+            color: #0d1b0d;
+            box-shadow: 0 0 30px rgba(201, 162, 39, 0.5);
+        }
+        .msg-unread {
+            background: rgba(220, 53, 69, 0.15);
+            border-right: 4px solid #dc3545;
+        }
+        .attachment-preview img {
+            max-width: 100%;
+            max-height: 300px;
+            border-radius: 8px;
+            border: 1px solid var(--military-olive);
+        }
+        footer {
+            background: #0a150a;
+            border-top: 1px solid var(--military-olive);
+            color: #667766;
+            font-size: 0.85rem;
+        }
+        .nav-tabs .nav-link {
+            color: #a0b0a0;
+            border: none;
+        }
+        .nav-tabs .nav-link.active {
+            background: transparent;
+            color: var(--military-accent);
+            border-bottom: 2px solid var(--military-accent);
+        }
+        .portal-card {
+            transition: all 0.3s;
+            cursor: pointer;
+            text-decoration: none;
+            color: inherit;
+        }
+        .portal-card:hover {
+            transform: scale(1.03);
+            border-color: var(--military-accent) !important;
+            box-shadow: 0 10px 30px rgba(201, 162, 39, 0.3);
+        }
+    </style>
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    {% if current_user.is_authenticated %}
+    <!-- نوار اضطراری -->
+    <div id="emergencyBanner" class="emergency-banner d-none">
+        <i class="bi bi-exclamation-triangle-fill"></i>
+        <span id="emergencyText"></span>
+    </div>
+
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="{{ url_for('index') }}">
+                <i class="bi bi-shield-lock-fill"></i> سامانه کبود
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMain">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navMain">
+                <ul class="navbar-nav me-auto">
+                    {% if current_user.role == 'commander' %}
+                    <li class="nav-item"><a class="nav-link" href="{{ url_for('commander_dashboard') }}"><i class="bi bi-speedometer2"></i> داشبورد</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ url_for('manage_personnel') }}"><i class="bi bi-people-fill"></i> مدیریت نیرو</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ url_for('messages') }}"><i class="bi bi-envelope-fill"></i> پیام‌ها</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ url_for('emergency') }}"><i class="bi bi-broadcast"></i> اضطراری</a></li>
+                    {% elif current_user.role == 'personnel' %}
+                    <li class="nav-item"><a class="nav-link" href="{{ url_for('personnel_dashboard') }}"><i class="bi bi-house-door"></i> داشبورد</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ url_for('messages') }}"><i class="bi bi-envelope-fill"></i> پیام‌ها</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ url_for('my_operations') }}"><i class="bi bi-geo-alt-fill"></i> گشت و عملیات</a></li>
+                    {% elif current_user.role == 'intelligence' %}
+                    <li class="nav-item"><a class="nav-link" href="{{ url_for('intelligence_portal') }}"><i class="bi bi-eye-fill"></i> پرتال سامانه‌ها</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ url_for('messages') }}"><i class="bi bi-envelope-fill"></i> پیام‌ها</a></li>
+                    {% endif %}
+                </ul>
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link position-relative" href="{{ url_for('notifications') }}">
+                            <i class="bi bi-bell-fill"></i>
+                            <span id="notifBadge" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger d-none">0</span>
+                        </a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">
+                            <i class="bi bi-person-badge"></i>
+                            {{ current_user.full_name }}
+                            {% if current_user.rank %}<span class="badge badge-rank ms-1">{{ current_user.rank }}</span>{% endif %}
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end dropdown-menu-dark">
+                            <li><span class="dropdown-item-text text-muted small">{{ current_user.responsibility or current_user.role }}</span></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="{{ url_for('logout') }}"><i class="bi bi-box-arrow-left"></i> خروج</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    {% endif %}
+
+    <main class="container-fluid py-4">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="text-center py-3 mt-auto">
+        <div class="container">
+            سامانه اتوماسیون نظامی کبود &copy; ۱۴۰۳ | طراحی امن و اختصاصی
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // بررسی اعلان‌ها و اضطراری هر ۳۰ ثانیه
+        function checkStatus() {
+            fetch('/api/unread_count')
+                .then(r => r.json())
+                .then(data => {
+                    const badge = document.getElementById('notifBadge');
+                    if (badge) {
+                        const total = data.messages + data.notifications;
+                        if (total > 0) {
+                            badge.textContent = total;
+                            badge.classList.remove('d-none');
+                        } else {
+                            badge.classList.add('d-none');
+                        }
+                    }
+                    const banner = document.getElementById('emergencyBanner');
+                    const text = document.getElementById('emergencyText');
+                    if (banner && data.emergency) {
+                        text.textContent = data.emergency;
+                        banner.classList.remove('d-none');
+                    } else if (banner) {
+                        banner.classList.add('d-none');
+                    }
+                })
+                .catch(() => {});
+        }
+        {% if current_user.is_authenticated %}
+        checkStatus();
+        setInterval(checkStatus, 30000);
+        {% endif %}
+    </script>
+    {% block extra_js %}{% endblock %}
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('/static/js/sw.js')
+            .then(reg => console.log('SW registered'))
+            .catch(err => console.log('SW failed', err));
+        });
+      }
+      // جلوگیری از زوم دابل‌تپ در موبایل
+      let lastTouch = 0;
+      document.addEventListener('touchend', function(e) {
+        const now = Date.now();
+        if (now - lastTouch <= 300) e.preventDefault();
+        lastTouch = now;
+      }, {passive: false});
+    </script>
+</body>
+</html>

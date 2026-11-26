@@ -1,0 +1,135 @@
+{% extends "base.html" %}
+{% block title %}داشبورد فرماندهی{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h3><i class="bi bi-speedometer2"></i> داشبورد فرماندهی</h3>
+        <span class="badge bg-success">آنلاین</span>
+    </div>
+
+    {% if active_emergency %}
+    <div class="alert alert-danger d-flex align-items-center mb-4">
+        <i class="bi bi-exclamation-octagon-fill fs-3 me-3"></i>
+        <div>
+            <strong>وضعیت اضطراری فعال است!</strong><br>
+            {{ active_emergency.message }}
+        </div>
+    </div>
+    {% endif %}
+
+    <div class="row g-4 mb-4">
+        <div class="col-md-3">
+            <div class="stat-card">
+                <div class="number">{{ personnel_count }}</div>
+                <div>نیروهای فعال</div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="stat-card">
+                <div class="number">{{ unread_msgs }}</div>
+                <div>پیام خوانده‌نشده</div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="stat-card">
+                <div class="number">{{ recent_ops|length }}</div>
+                <div>عملیات اخیر</div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="stat-card">
+                <div class="number">{{ recent_inquiries|length }}</div>
+                <div>استعلام اخیر</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-lg-6">
+            <div class="card">
+                <div class="card-header d-flex justify-content-between">
+                    <span><i class="bi bi-geo-alt"></i> آخرین گشت و عملیات</span>
+                    <a href="{{ url_for('manage_personnel') }}" class="btn btn-sm btn-military">مدیریت نیرو</a>
+                </div>
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table table-hover mb-0">
+                            <thead>
+                                <tr>
+                                    <th>نیرو</th>
+                                    <th>نوع</th>
+                                    <th>عنوان</th>
+                                    <th>زمان</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for op in recent_ops %}
+                                <tr>
+                                    <td>{{ op.personnel.full_name }} <small class="text-muted">({{ op.personnel.rank }})</small></td>
+                                    <td><span class="badge bg-secondary">{{ op.op_type }}</span></td>
+                                    <td>{{ op.title }}</td>
+                                    <td><small>{{ op.created_at.strftime('%Y/%m/%d %H:%M') }}</small></td>
+                                </tr>
+                                {% else %}
+                                <tr><td colspan="4" class="text-center text-muted py-3">هنوز عملیاتی ثبت نشده</td></tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-6">
+            <div class="card">
+                <div class="card-header">
+                    <i class="bi bi-search"></i> آخرین استعلام‌های اطلاعاتی
+                </div>
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table table-hover mb-0">
+                            <thead>
+                                <tr>
+                                    <th>سامانه</th>
+                                    <th>استعلام</th>
+                                    <th>کاربر</th>
+                                    <th>زمان</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for log in recent_inquiries %}
+                                <tr>
+                                    <td><span class="badge bg-info">{{ log.system_name }}</span></td>
+                                    <td>{{ log.query_text[:40] }}{% if log.query_text|length > 40 %}...{% endif %}</td>
+                                    <td>{{ log.user.full_name }}</td>
+                                    <td><small>{{ log.created_at.strftime('%Y/%m/%d %H:%M') }}</small></td>
+                                </tr>
+                                {% else %}
+                                <tr><td colspan="4" class="text-center text-muted py-3">هنوز استعلامی ثبت نشده</td></tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4 mt-2">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">دسترسی سریع</div>
+                <div class="card-body">
+                    <div class="d-flex flex-wrap gap-2">
+                        <a href="{{ url_for('add_personnel') }}" class="btn btn-military"><i class="bi bi-person-plus"></i> افزودن نیرو</a>
+                        <a href="{{ url_for('compose_message') }}" class="btn btn-military"><i class="bi bi-pencil-square"></i> ارسال پیام</a>
+                        <a href="{{ url_for('emergency') }}" class="btn btn-danger-military"><i class="bi bi-broadcast"></i> اعلان اضطراری</a>
+                        <a href="{{ url_for('messages') }}" class="btn btn-military"><i class="bi bi-inbox"></i> صندوق پیام</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

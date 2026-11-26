@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+{% block title %}ورود به سامانه کبود{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center align-items-center" style="min-height: 80vh;">
+    <div class="col-md-5">
+        <div class="login-box">
+            <div class="login-logo">
+                <i class="bi bi-shield-shaded"></i>
+            </div>
+            <h4 class="text-center mb-1" style="color: var(--military-accent);">سامانه اتوماسیون نظامی</h4>
+            <p class="text-center text-muted mb-4">ورود امن به سیستم فرماندهی</p>
+
+            <ul class="nav nav-tabs mb-4 justify-content-center" id="loginTabs" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active" id="personnel-tab" data-bs-toggle="tab" data-bs-target="#personnel" type="button">ورود نیرو</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="commander-tab" data-bs-toggle="tab" data-bs-target="#commander" type="button">ورود فرمانده</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="intel-tab" data-bs-toggle="tab" data-bs-target="#intel" type="button">اطلاعاتی</button>
+                </li>
+            </ul>
+
+            <div class="tab-content">
+                <!-- ورود نیرو -->
+                <div class="tab-pane fade show active" id="personnel">
+                    <form method="POST" action="{{ url_for('login') }}">
+                        <input type="hidden" name="login_type" value="personnel">
+                        <div class="mb-3">
+                            <label class="form-label">نام کاربری</label>
+                            <input type="text" name="username" class="form-control form-control-lg" required autocomplete="username" placeholder="نام کاربری نیرو">
+                        </div>
+                        <div class="mb-4">
+                            <label class="form-label">رمز عبور</label>
+                            <input type="password" name="password" class="form-control form-control-lg" required autocomplete="current-password" placeholder="••••••••">
+                        </div>
+                        <button type="submit" class="btn btn-military w-100 btn-lg">
+                            <i class="bi bi-box-arrow-in-left"></i> ورود به پنل نیرو
+                        </button>
+                    </form>
+                </div>
+
+                <!-- ورود فرمانده -->
+                <div class="tab-pane fade" id="commander">
+                    <form method="POST" action="{{ url_for('login') }}">
+                        <input type="hidden" name="login_type" value="commander">
+                        <div class="mb-3">
+                            <label class="form-label">نام کاربری فرماندهی</label>
+                            <input type="text" name="username" class="form-control form-control-lg" required autocomplete="username">
+                        </div>
+                        <div class="mb-4">
+                            <label class="form-label">رمز عبور</label>
+                            <input type="password" name="password" class="form-control form-control-lg" required autocomplete="current-password">
+                        </div>
+                        <button type="submit" class="btn btn-military w-100 btn-lg">
+                            <i class="bi bi-shield-lock"></i> ورود به پنل فرماندهی
+                        </button>
+                    </form>
+                </div>
+
+                <!-- ورود اطلاعاتی -->
+                <div class="tab-pane fade" id="intel">
+                    <form method="POST" action="{{ url_for('login') }}">
+                        <input type="hidden" name="login_type" value="intelligence">
+                        <div class="mb-3">
+                            <label class="form-label">نام کاربری اطلاعاتی</label>
+                            <input type="text" name="username" class="form-control form-control-lg" required autocomplete="username">
+                        </div>
+                        <div class="mb-4">
+                            <label class="form-label">رمز عبور</label>
+                            <input type="password" name="password" class="form-control form-control-lg" required autocomplete="current-password">
+                        </div>
+                        <button type="submit" class="btn btn-military w-100 btn-lg">
+                            <i class="bi bi-eye"></i> ورود به پرتال سامانه‌ها
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="text-center mt-4">
+                <small class="text-muted"><i class="bi bi-lock-fill"></i> اتصال امن | تمامی فعالیت‌ها ثبت می‌شود</small>
+            </div>
+            <div id="installTip" class="alert alert-success mt-3 d-none text-center" style="font-size:0.9rem;">
+                <i class="bi bi-phone"></i>
+                برای نصب روی اندروید: منوی مرورگر (⋮) → <strong>Add to Home screen</strong> یا <strong>نصب برنامه</strong>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+  // نمایش راهنمای نصب روی اندروید/کروم
+  if (/Android|iPhone|iPad/i.test(navigator.userAgent)) {
+    document.getElementById('installTip')?.classList.remove('d-none');
+  }
+</script>
+{% endblock %}

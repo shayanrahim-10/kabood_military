@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% block title %}ارسال پیام{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-lg-9">
+            <div class="card">
+                <div class="card-header">
+                    <i class="bi bi-pencil-square"></i>
+                    {% if parent_msg %}پاسخ به پیام{% else %}ارسال پیام جدید{% endif %}
+                </div>
+                <div class="card-body">
+                    {% if parent_msg %}
+                    <div class="alert alert-secondary mb-3">
+                        <strong>در پاسخ به:</strong> {{ parent_msg.subject }}<br>
+                        <small>{{ parent_msg.body[:150] }}...</small>
+                    </div>
+                    {% endif %}
+
+                    <form method="POST" enctype="multipart/form-data">
+                        {% if parent_msg %}
+                        <input type="hidden" name="parent_id" value="{{ parent_msg.id }}">
+                        {% endif %}
+
+                        <div class="mb-3">
+                            <label class="form-label">موضوع</label>
+                            <input type="text" name="subject" class="form-control"
+                                   value="{% if parent_msg %}پاسخ: {{ parent_msg.subject }}{% endif %}"
+                                   placeholder="موضوع پیام">
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">متن پیام <span class="text-danger">*</span></label>
+                            <textarea name="body" class="form-control" rows="6" required placeholder="متن پیام خود را بنویسید..."></textarea>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">پیوست (عکس یا صدا)</label>
+                            <input type="file" name="attachment" class="form-control" accept="image/*,audio/*">
+                            <small class="text-muted">حداکثر ۱۶ مگابایت — فرمت‌های مجاز: jpg, png, mp3, wav, ogg, webm</small>
+                        </div>
+
+                        {% if not parent_msg %}
+                        <div class="mb-3">
+                            <label class="form-label">گیرندگان <span class="text-danger">*</span></label>
+                            <div class="border rounded p-3" style="max-height: 250px; overflow-y: auto; background: rgba(0,0,0,0.2);">
+                                {% for r in recipients %}
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" name="recipients" value="{{ r.id }}" id="rec{{ r.id }}">
+                                    <label class="form-check-label" for="rec{{ r.id }}">
+                                        {{ r.full_name }}
+                                        <span class="badge badge-rank">{{ r.rank or r.role }}</span>
+                                        {% if r.responsibility %}— {{ r.responsibility }}{% endif %}
+                                    </label>
+                                </div>
+                                {% else %}
+                                <p class="text-muted mb-0">گیرنده‌ای یافت نشد.</p>
+                                {% endfor %}
+                            </div>
+                            <div class="mt-2">
+                                <button type="button" class="btn btn-sm btn-outline-secondary" onclick="document.querySelectorAll('input[name=recipients]').forEach(c => c.checked = true)">انتخاب همه</button>
+                                <button type="button" class="btn btn-sm btn-outline-secondary" onclick="document.querySelectorAll('input[name=recipients]').forEach(c => c.checked = false)">حذف انتخاب</button>
+                            </div>
+                        </div>
+
+                        {% if current_user.role == 'commander' %}
+                        <div class="form-check mb-3">
+                            <input class="form-check-input" type="checkbox" name="is_emergency" id="isEmergency">
+                            <label class="form-check-label text-danger" for="isEmergency">
+                                <i class="bi bi-exclamation-triangle"></i> ارسال به عنوان پیام اضطراری به همه نیروها
+                            </label>
+                        </div>
+                        {% endif %}
+                        {% endif %}
+
+                        <div class="d-flex gap-2">
+                            <button type="submit" class="btn btn-military"><i class="bi bi-send-fill"></i> ارسال</button>
+                            <a href="{{ url_for('messages') }}" class="btn btn-outline-secondary">انصراف</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
